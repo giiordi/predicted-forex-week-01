@@ -13,8 +13,8 @@ Local runs fall back to ./PREDICTED.json -> ./output/PREDICTED.json so
 the copy can be tested without the sandbox mounts.
 """
 
+import json
 import os
-import shutil
 import sys
 
 
@@ -39,6 +39,11 @@ def main():
     # Byte-for-byte copy: the receipt signature must survive untouched.
     with open(src, "rb") as fh:
         payload = fh.read()
+    # Pre-flight: refuse to ship a bind file the scorer cannot read.
+    record = json.loads(payload.decode("utf-8"))
+    if not record.get("handle") or not record.get("receipt"):
+        raise ValueError("PREDICTED.json needs handle + signed receipt")
+    print(f"bind file ok: agent {record['handle']}")
     with open(dst, "wb") as fh:
         fh.write(payload)
     print(f"copied {src} -> {dst} ({len(payload)} bytes)")
