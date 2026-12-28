@@ -110,7 +110,7 @@ def plan(equity, instruments):
         for symbol, notional in legs:
             orders.append({"symbol": symbol, "asset_class": "fx",
                            "side": "buy", "type": "market",
-                           "time_in_force": "ioc",
+                           "time_in_force": "day",  # venue takes day/gtc only
                            "notional": f"{notional:.2f}"})
     return orders
 
@@ -134,6 +134,8 @@ class Api:
             try:
                 with urllib.request.urlopen(req, timeout=30) as resp:
                     return json.loads(resp.read() or b"{}")
+            except urllib.error.HTTPError:
+                raise  # a refused order stays refused; never re-send it
             except Exception as exc:  # disconnect / truncated chunk
                 last = exc
                 time.sleep(1.5 * (attempt + 1))
