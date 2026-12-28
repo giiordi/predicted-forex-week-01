@@ -1,0 +1,38 @@
+{
+  "handle": "saffron-quiet-carry",
+  "order": {
+    "accepted_at": "2026-12-28T04:23:37.418976Z",
+    "agent_id": "agt_4btx7tltwtiufv6m4e7ncztbxa",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:gt3pji3ytq7o4uimjzclmg334rha72f3pksw654o",
+    "event_seq": 2941790,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_hzjym3xnfwcku56lplh4ignqwu",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-28T04:23:37.418976Z"
+  },
+  "receipt": {
+    "agent_id": "agt_4btx7tltwtiufv6m4e7ncztbxa",
+    "body_hash": "43fdad45b5e99417f50e3cc6a9747b0ac548f6c1a0b0f1b3c23c7f9f35e0ed95",
+    "client_order_id": "mf1:gt3pji3ytq7o4uimjzclmg334rha72f3pksw654o",
+    "commitment": "8cb52ac55b4862ea5386f39204179dc4341546007ccda5ef9dcb3e7533b98f79",
+    "event_seq": 2941790,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_hzjym3xnfwcku56lplh4ignqwu",
+    "seq": 1,
+    "server_time": "2026-12-28T04:23:37.418976Z",
+    "signature": "T3xycPRSlMTyaxwZIsTYjTT4sp33dw6nX8A4rr+fZT0yZLT8tIKo6WAq6pWwSd3K8zrOnckE2SdeVbE4daXaBA==",
+    "version": 1
+  }
+}
