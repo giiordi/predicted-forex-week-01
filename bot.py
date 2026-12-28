@@ -120,13 +120,24 @@ class Api:
         self.key = key
 
     def call(self, method, path, body=None):
-        req = urllib.request.Request(
-            API + path, method=method,
-            data=json.dumps(body).encode() if body is not None else None,
-            headers={"Authorization": f"Bearer {self.key}",
-                     "Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return json.loads(resp.read() or b"{}")
+        # The venue drops connections often enough that one attempt is
+        # not a plan. Retrying is safe: reads are reads, and every
+        # order carries its client_order_id as an idempotency key, so
+        # a re-sent slice can never double-fill.
+        last = None
+        for attempt in range(5):
+            req = urllib.request.Request(
+                API + path, method=method,
+                data=json.dumps(body).encode() if body is not None else None,
+                headers={"Authorization": f"Bearer {self.key}",
+                         "Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    return json.loads(resp.read() or b"{}")
+            except Exception as exc:  # disconnect / truncated chunk
+                last = exc
+                time.sleep(1.5 * (attempt + 1))
+        raise last
 
     def equity(self):
         acct = self.call("GET", "/v1/account")
