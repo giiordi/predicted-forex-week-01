@@ -137,13 +137,23 @@ class Api:
         raise KeyError(f"no equity field in account reply: {sorted(acct)}")
 
     def instruments(self):
-        page = self.call("GET", "/v1/instruments?asset_class=fx")
-        if isinstance(page, list):
-            return page
-        for field in ("instruments", "items", "data", "results"):
-            if isinstance(page.get(field), list):
-                return page[field]
-        raise KeyError(f"no instrument list in reply: {sorted(page)}")
+        # Probe each candidate symbol on its own: the full fx list is a
+        # large payload and this venue's chunked replies to it arrive
+        # truncated often enough to matter; per-symbol reads are small
+        # and reliable, and we only ever trade three base pairs.
+        found = []
+        for base in TARGETS:
+            for venue in VENUES:
+                symbol = base + venue
+                try:
+                    inst = self.call("GET", f"/v1/instruments/{symbol}")
+                except Exception:
+                    continue  # not listed on this venue; try the next
+                if isinstance(inst, dict) and inst.get("symbol"):
+                    found.append(inst)
+        if not found:
+            raise LookupError("no candidate fx symbols answered")
+        return found
 
 
 def main(argv=None):
